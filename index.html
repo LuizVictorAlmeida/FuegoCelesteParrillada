@@ -109,31 +109,55 @@
       </div>
     </section>
 
-    <!-- DESIGN SPELL: SELETOR INTERATIVO DE PONTO DA CARNE -->
+    <!-- DESIGN SPELL: SELETOR COM FOTOS REAIS DOS PONTOS DA CARNE -->
     <section class="section section-ember" id="ponto">
       <div class="container">
         <div class="ponto-box reveal">
           <div class="ponto-head">
-            <span class="eyebrow">GUIA DO PARRILLERO</span>
-            <h2>Como você prefere o ponto da sua carne?</h2>
-            <p>Toque no ponto desejado para ver nossa recomendação para cortes como Bife Fuego Celeste, Ojo de Bife e Entraña.</p>
+            <span class="eyebrow">GUIA REAL DO PARRILLERO</span>
+            <h2>Escolha o ponto ideal do seu corte</h2>
+            <p>Toque nos cortes reais do nosso cardápio abaixo para ver o interior de cada ponto na parrilla.</p>
           </div>
 
-          <div class="ponto-selector" role="tablist">
-            <button class="ponto-btn" data-ponto="mal">Mal Passado</button>
-            <button class="ponto-btn active" data-ponto="ponto">Ao Ponto ★</button>
-            <button class="ponto-btn" data-ponto="mais">Ponto Mais</button>
-            <button class="ponto-btn" data-ponto="bem">Bem Passado</button>
+          <div class="ponto-cards" role="tablist">
+            <button class="ponto-card" data-ponto="mal" role="tab" aria-selected="false">
+              <img src="img/ponto-mal.jpg" alt="Carne mal passada na parrilla">
+              <span>Mal Passado</span>
+            </button>
+            <button class="ponto-card active" data-ponto="ponto" role="tab" aria-selected="true">
+              <img src="img/ponto-ponto.jpg" alt="Carne ao ponto na parrilla">
+              <span>Ao Ponto ★</span>
+            </button>
+            <button class="ponto-card" data-ponto="mais" role="tab" aria-selected="false">
+              <img src="img/ponto-mais.jpg" alt="Carne ao ponto mais na parrilla">
+              <span>Ponto Mais</span>
+            </button>
+            <button class="ponto-card" data-ponto="bem" role="tab" aria-selected="false">
+              <img src="img/ponto-bem.jpg" alt="Carne bem passada na parrilla">
+              <span>Bem Passado</span>
+            </button>
           </div>
 
           <div class="ponto-display" aria-live="polite">
-            <div class="steak-meter">
-              <div class="steak-bar" id="steak-bar"></div>
+            <div class="steak-photo-wrap">
+              <img id="ponto-img" src="img/ponto-ponto.jpg" alt="Detalhe real do ponto da carne">
             </div>
             <div class="ponto-info">
-              <strong id="ponto-title">Ao Ponto — Recomendação da Casa</strong>
+              <strong id="ponto-title">Ao Ponto — Recomendação da Casa ★</strong>
               <p id="ponto-desc">Centro rosado quente, crosta caramelizada na brasa e máxima suculência. Ideal para Bife Fuego Celeste, Ancho, Ojo de Bife, Vacío e Entraña Black Angus.</p>
             </div>
+          </div>
+
+          <!-- VITRINE VISUAL DE CORTES NA BRASA -->
+          <div class="cuts-showcase">
+            <figure class="cut-shot">
+              <img src="img/ribeye-grill.jpg" alt="Bife Ancho Black Angus grelhado na parrilla" loading="lazy">
+              <figcaption><strong>Bife Ancho &amp; Fuego Celeste (350g)</strong> · Marmoreio que derrete na boca</figcaption>
+            </figure>
+            <figure class="cut-shot">
+              <img src="img/corte-parrilla.jpg" alt="Ojo de Bife alto suculento servido com molho" loading="lazy">
+              <figcaption><strong>Ojo de Bife Alto (350g)</strong> · Opção com molho Caruso ou Gorgonzola</figcaption>
+            </figure>
           </div>
         </div>
       </div>

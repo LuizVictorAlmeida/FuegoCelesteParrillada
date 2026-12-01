@@ -66,22 +66,22 @@ const CARDAPIO = {
 
 const PONTOS = {
   mal: {
-    bar: 'linear-gradient(180deg, #4b2d1f 0%, #8c1d18 22%, #a81c1c 50%, #8c1d18 78%, #4b2d1f 100%)',
+    img: 'img/ponto-mal.jpg',
     title: 'Mal Passado — Selado na Brasa Alta',
     desc: 'Exterior tostado rapidamente na parrilla e interior vermelho intenso e macio. Mantém o sabor mais puro do gado Black Angus.'
   },
   ponto: {
-    bar: 'linear-gradient(180deg, #4b2d1f 0%, #7d4734 24%, #c95959 50%, #7d4734 76%, #4b2d1f 100%)',
+    img: 'img/ponto-ponto.jpg',
     title: 'Ao Ponto — Recomendação da Casa ★',
     desc: 'Centro rosado quente, crosta caramelizada na brasa e máxima suculência. Ideal para Bife Fuego Celeste, Ancho, Ojo de Bife, Vacío e Entraña.'
   },
   mais: {
-    bar: 'linear-gradient(180deg, #4b2d1f 0%, #7a523e 28%, #b97c74 50%, #7a523e 72%, #4b2d1f 100%)',
+    img: 'img/ponto-mais.jpg',
     title: 'Ponto Mais — Rosado Suave',
     desc: 'Textura firme com leve toque rosado no centro e gordura bem dourada. Ótimo equilíbrio para quem prefere menos suco aparente.'
   },
   bem: {
-    bar: 'linear-gradient(180deg, #462b1d 0%, #6d5345 30%, #856b5d 50%, #6d5345 70%, #462b1d 100%)',
+    img: 'img/ponto-bem.jpg',
     title: 'Bem Passado — Totalmente Assado na Lenha',
     desc: 'Assado por completo na brasa mais branda para manter a maciez sem ressecar.'
   }
@@ -128,24 +128,25 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.rel = 'noopener noreferrer';
   });
 
-  // 1. Guia Ponto da Carne
-  const pBtns = document.querySelectorAll('.ponto-btn');
-  const steakBar = document.getElementById('steak-bar');
+  // 1. Guia Ponto da Carne com Fotos Reais
+  const pBtns = document.querySelectorAll('.ponto-card');
+  const pImg = document.getElementById('ponto-img');
   const pTitle = document.getElementById('ponto-title');
   const pDesc = document.getElementById('ponto-desc');
 
   function setPonto(k) {
     const p = PONTOS[k];
     if (!p) return;
-    steakBar.style.background = p.bar;
+    if (pImg) pImg.src = p.img;
     pTitle.textContent = p.title;
     pDesc.textContent = p.desc;
   }
   setPonto('ponto');
   pBtns.forEach((b) => {
     b.addEventListener('click', () => {
-      pBtns.forEach((x) => x.classList.remove('active'));
+      pBtns.forEach((x) => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
       b.classList.add('active');
+      b.setAttribute('aria-selected', 'true');
       setPonto(b.dataset.ponto);
     });
   });
