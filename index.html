@@ -23,14 +23,12 @@
       </a>
 
       <nav class="nav" id="nav-menu">
-        <a href="#historia">Nossa História</a>
-        <a href="#ponto">Ponto da Carne</a>
-        <a href="#cardapio">Cardápio</a>
-        <a href="#executivo">Executivo</a>
+        <a href="#historia">História</a>
+        <a href="cardapio.html">Cardápio Digital</a>
+        <a href="#vinhos">Vinhos &amp; Bar</a>
+        <a href="#eventos">Grupos &amp; Eventos</a>
         <a href="#unidades">3 Unidades</a>
-        <a href="#" class="btn btn-celeste btn-sm js-wa" data-wa-msg="Olá! Vim pelo site da Parrillada Fuego Celeste e gostaria de fazer uma reserva.">
-          Reservar mesa
-        </a>
+        <a href="#reservar" class="btn btn-celeste btn-sm">Reservar mesa</a>
       </nav>
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
@@ -40,7 +38,7 @@
   </header>
 
   <main>
-    <!-- HERO CINEMATOGRÁFICO COM FOTO REAL DA PARRILLA -->
+    <!-- HERO CINEMATOGRÁFICO COM STATUS AO VIVO -->
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <img src="img/parrilla01.jpg" alt="" class="hero-bg-img">
@@ -49,17 +47,22 @@
 
       <div class="container hero-inner">
         <div class="hero-content reveal">
-          <span class="kicker">AUTÊNTICA PARRILLA URUGUAIA EM SÃO PAULO</span>
+          <div class="hero-top-row">
+            <span class="kicker">AUTÊNTICA PARRILLA URUGUAIA EM SÃO PAULO</span>
+            <span class="live-pill" id="live-status">
+              <span class="live-dot" id="live-dot"></span>
+              <span id="live-text">Verificando horário...</span>
+            </span>
+          </div>
+
           <h1>Fogo de chão, cortes nobres e a <em>alma de Montevidéu</em> na sua mesa.</h1>
           <p class="hero-lead">
             Nascida da paixão de 4 amigos pela cultura parrilleira, a <strong>Fuego Celeste</strong> traz carnes Black Angus assadas na brasa de lenha, empanadas artesanais, molho Caruso e a hospitalidade uruguaia para Vila Mariana, Moema e Pinheiros.
           </p>
 
           <div class="hero-actions">
-            <a href="#cardapio" class="btn btn-gold btn-lg">Explorar Cardápio Completo</a>
-            <a href="#" class="btn btn-outline-light btn-lg js-wa" data-wa-msg="Olá! Gostaria de reservar uma mesa na Parrillada Fuego Celeste.">
-              Reservar pelo WhatsApp
-            </a>
+            <a href="#reservar" class="btn btn-gold btn-lg">Reservar mesa agora</a>
+            <a href="cardapio.html" class="btn btn-outline-light btn-lg">Abrir Cardápio Digital</a>
           </div>
 
           <div class="hero-units-strip">
@@ -109,7 +112,7 @@
       </div>
     </section>
 
-    <!-- DESIGN SPELL: SELETOR COM FOTOS REAIS DOS PONTOS DA CARNE -->
+    <!-- GUIA REAL DO PARRILLERO (4 FOTOS REAIS DOS PONTOS + VITRINE DE CORTES) -->
     <section class="section section-ember" id="ponto">
       <div class="container">
         <div class="ponto-box reveal">
@@ -148,7 +151,6 @@
             </div>
           </div>
 
-          <!-- VITRINE VISUAL DE CORTES NA BRASA -->
           <div class="cuts-showcase">
             <figure class="cut-shot">
               <img src="img/ribeye-grill.jpg" alt="Bife Ancho Black Angus grelhado na parrilla" loading="lazy">
@@ -163,14 +165,14 @@
       </div>
     </section>
 
-    <!-- CARDÁPIO DIGITAL COMPLETO & INTERATIVO (PREÇOS REAIS ATUALIZADOS) -->
+    <!-- CARDÁPIO DIGITAL INTERATIVO + ATALHO PARA PÁGINA DEDICADA QR CODE -->
     <section class="section section-paper" id="cardapio">
       <div class="container">
         <div class="menu-header reveal">
           <div>
             <span class="eyebrow dark">CARDÁPIO FUEGO CELESTE</span>
             <h2>Sabores da Parrilla</h2>
-            <p>★ = Sugestão da casa · Taxa de serviço opcional · Não aceitamos cheque nem vale-refeição.</p>
+            <p>★ = Sugestão da casa · Quer ver em tela limpa (modo mesa/QR Code)? <a href="cardapio.html" class="inline-menu-link">Abrir cardapio.html →</a></p>
           </div>
 
           <div class="menu-search">
@@ -184,42 +186,52 @@
           <button class="m-tab" data-cat="massas">Massas &amp; Típicos</button>
           <button class="m-tab" data-cat="acompanhamentos">Acompanhamentos</button>
           <button class="m-tab" data-cat="sobremesas">Sobremesas &amp; Bar</button>
-          <button class="m-tab" data-cat="vinhos">Carta de Vinhos &amp; Imagens</button>
         </div>
 
-        <!-- LISTA DIGITAL RENDERIZADA VIA JS -->
         <div class="dishes-grid" id="dishes-grid"></div>
 
-        <!-- GALERIA ORIGINAL DE CARDÁPIOS / VINHOS (LIGHTBOX) -->
-        <div class="cards-gallery hidden" id="cards-gallery">
-          <p class="gallery-intro">Toque em qualquer folha oficial abaixo para ampliar em tela cheia (inclui nossa Carta de Vinhos completa):</p>
-          <div class="cards-thumbs">
-            <button class="thumb-btn" data-img="img/vinos-1.jpg" data-cap="Carta de Vinhos — Página 1">
+        <div class="menu-bottom-cta reveal">
+          <a href="cardapio.html" class="btn btn-celeste btn-lg">Ver Cardápio Completo (Modo QR Code) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADEGA URUGUAIA (TANNAT) & CERVEZAS URUGUAYAS -->
+    <section class="section section-cellar" id="vinhos">
+      <div class="container">
+        <div class="cellar-grid">
+          <div class="cellar-copy reveal">
+            <span class="eyebrow">ADEGA &amp; BAR URUGUAYO</span>
+            <h2>Harmonize sua parrilla com um autêntico <em>Tannat Uruguaio</em></h2>
+            <p>
+              Nossa carta reúne rótulos selecionados do Uruguai, Argentina e Chile — além das clássicas cervejas uruguaias <strong>Norteña</strong> e <strong>Patricia (473ml)</strong>, <strong>Chopp Patagonia</strong> e o tradicional <strong>Pomelo Paso de los Toros</strong>.
+            </p>
+            <div class="cellar-highlights">
+              <div><strong>🍷 Tannat &amp; Malbec</strong><span>Rótulos selecionados para cortes Black Angus</span></div>
+              <div><strong>🍺 Norteña &amp; Patricia</strong><span>Lagers uruguaias bem geladas — R$ 28,90</span></div>
+            </div>
+            <p class="cellar-hint">Clique em qualquer folha oficial ao lado para ampliar a Carta de Vinhos em alta resolução:</p>
+          </div>
+
+          <div class="cellar-cards reveal">
+            <button class="wine-card thumb-btn" data-img="img/vinos-1.jpg" data-cap="Carta de Vinhos — Página 1">
               <img src="img/vinos-1.jpg" alt="Carta de Vinhos Fuego Celeste 1" loading="lazy">
-              <span>Carta de Vinhos I</span>
+              <span>Carta de Vinhos · I</span>
             </button>
-            <button class="thumb-btn" data-img="img/vinos-2.jpg" data-cap="Carta de Vinhos — Página 2">
+            <button class="wine-card thumb-btn" data-img="img/vinos-2.jpg" data-cap="Carta de Vinhos — Página 2">
               <img src="img/vinos-2.jpg" alt="Carta de Vinhos Fuego Celeste 2" loading="lazy">
-              <span>Carta de Vinhos II</span>
+              <span>Carta de Vinhos · II</span>
             </button>
-            <button class="thumb-btn" data-img="img/vinos-3.jpg" data-cap="Carta de Vinhos — Página 3">
+            <button class="wine-card thumb-btn" data-img="img/vinos-3.jpg" data-cap="Carta de Vinhos — Página 3">
               <img src="img/vinos-3.jpg" alt="Carta de Vinhos Fuego Celeste 3" loading="lazy">
-              <span>Carta de Vinhos III</span>
-            </button>
-            <button class="thumb-btn" data-img="img/bebidas-cardapio-normal-sem-nortena.jpg" data-cap="Cardápio de Bebidas">
-              <img src="img/bebidas-cardapio-normal-sem-nortena.jpg" alt="Cardápio de Bebidas" loading="lazy">
-              <span>Bebidas &amp; Drinks</span>
-            </button>
-            <button class="thumb-btn" data-img="img/EJECUTIVO.jpg" data-cap="Menu Executivo — Terça a Sexta no Almoço">
-              <img src="img/EJECUTIVO.jpg" alt="Menu Executivo" loading="lazy">
-              <span>Menu Executivo</span>
+              <span>Carta de Vinhos · III</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MENU EXECUTIVO (TERÇA A SEXTA NO ALMOÇO) -->
+    <!-- MENU EXECUTIVO -->
     <section class="section section-celeste" id="executivo">
       <div class="container">
         <div class="exec-head reveal">
@@ -267,12 +279,137 @@
       </div>
     </section>
 
+    <!-- GRUPOS, ANIVERSÁRIOS & EVENTOS CORPORATIVOS -->
+    <section class="section section-ember" id="eventos">
+      <div class="container events-banner reveal">
+        <div class="events-copy">
+          <span class="eyebrow">COMEMORAÇÕES &amp; CORPORATIVO</span>
+          <h2>Aniversários, confraternizações e mesas para grupos</h2>
+          <p>
+            Quer reunir amigos, família ou a equipe da empresa em torno de uma legítima parrillada? Preparamos mesas especiais nas unidades <strong>Vila Mariana, Moema e Pinheiros</strong> com atendimento dedicado e sugestão de braseiros e vinhos para compartilhar.
+          </p>
+        </div>
+        <div class="events-cta">
+          <a href="#reservar" class="btn btn-gold btn-lg" id="btn-event-jump">Reservar para grupo →</a>
+          <span>Mesas a partir de 6 pessoas com reserva antecipada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES DE CLIENTES (PROVA SOCIAL) -->
+    <section class="section section-dark" id="avaliacoes">
+      <div class="container">
+        <div class="units-head reveal">
+          <span class="eyebrow">QUEM CONHECE, VOLTA</span>
+          <h2>Avaliações dos nossos clientes em São Paulo</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“O Bife Fuego Celeste ao ponto é simplesmente surreal — derrete na boca. As empanadas de entrada e a panqueca de doce de leite uruguaio fecham a noite com chave de ouro.”</p>
+            <strong>Eduardo M. · Unidade Vila Mariana</strong>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Melhor custo-benefício de parrilla uruguaia em SP! O Menu Executivo de almoço é super completo, atendimento ágil e o molho Caruso nas papas noisette é viciante.”</p>
+            <strong>Camila R. · Unidade Moema</strong>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Ambiente super acolhedor, parece que você viajou pra Montevidéu. Pedimos o Braseiro pra 2 com um Tannat uruguaio e fomos super bem atendidos do começo ao fim.”</p>
+            <strong>Fernando S. · Unidade Pinheiros</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA INTELIGENTE + 3 UNIDADES + REGRAS DE PAGAMENTO -->
+    <section class="section section-ember" id="reservar">
+      <div class="container">
+        <div class="reserve-grid">
+          <div class="reserve-copy reveal">
+            <span class="eyebrow">RESERVA RÁPIDA SEM ESPERA</span>
+            <h2>Garanta sua mesa em 30 segundos</h2>
+            <p>Preencha os detalhes ao lado e envie sua solicitação já completa para a nossa equipe confirmar direto no WhatsApp — sem troca demorada de mensagens.</p>
+
+            <div class="house-rules">
+              <h3>Informações importantes da casa</h3>
+              <ul>
+                <li>💳 <strong>Pagamento:</strong> Cartões de Crédito, Débito e Pix</li>
+                <li>🚫 <strong>Atenção:</strong> Não aceitamos cheque nem Vale-Refeição / Cartão Refeição</li>
+                <li>✨ <strong>Serviço:</strong> Taxa de serviço opcional · Embalagem para viagem: R$ 5,00</li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="reserve-form reveal" id="form-reserva">
+            <div class="form-row">
+              <div class="field">
+                <label for="r-unidade">Unidade</label>
+                <select id="r-unidade">
+                  <option value="Vila Mariana (R. Joaquim Távora, 1068)">Vila Mariana</option>
+                  <option value="Moema (Av. Jacutinga, 365)">Moema</option>
+                  <option value="Pinheiros (R. Dr. Roberto Kikawa, 157)">Pinheiros</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="r-pessoas">Pessoas</label>
+                <select id="r-pessoas">
+                  <option value="2 pessoas">2 pessoas</option>
+                  <option value="3 a 4 pessoas" selected>3 a 4 pessoas</option>
+                  <option value="5 a 6 pessoas">5 a 6 pessoas</option>
+                  <option value="7 a 10 pessoas">7 a 10 pessoas</option>
+                  <option value="Mais de 10 pessoas (Grupo/Evento)">10+ pessoas (Grupo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="r-data">Data</label>
+                <input type="date" id="r-data" required>
+              </div>
+              <div class="field">
+                <label for="r-periodo">Período / Horário</label>
+                <select id="r-periodo">
+                  <option value="Almoço (12h00 - 15h00)">Almoço (12h – 15h)</option>
+                  <option value="Jantar (18h30 - 22h00)" selected>Jantar (18h30 – 22h)</option>
+                  <option value="Sábado (12h00 - 22h00)">Sábado (12h – 22h)</option>
+                  <option value="Domingo Almoço (12h00 - 16h00)">Domingo (12h – 16h)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="r-nome">Seu nome</label>
+                <input type="text" id="r-nome" placeholder="Ex: Marcelo Silva" required>
+              </div>
+              <div class="field">
+                <label for="r-ocasiao">Ocasião</label>
+                <select id="r-ocasiao">
+                  <option value="Almoço / Jantar">Almoço / Jantar</option>
+                  <option value="Aniversário">Aniversário</option>
+                  <option value="Confraternização / Corporativo">Confraternização / Empresa</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%">
+              Confirmar reserva pelo WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- 3 UNIDADES INTERATIVAS -->
     <section class="section section-dark" id="unidades">
       <div class="container">
         <div class="units-head reveal">
           <span class="eyebrow">ONDE NOS ENCONTRAR</span>
-          <h2>Escolha sua unidade em São Paulo</h2>
+          <h2>Nossas 3 unidades em São Paulo</h2>
         </div>
 
         <div class="unit-tabs reveal" role="tablist">
@@ -287,8 +424,8 @@
             <h3 id="u-name">Fuego Celeste — Vila Mariana</h3>
             <ul class="unit-details">
               <li><strong>📍 Endereço:</strong> <span id="u-addr">Rua Joaquim Távora, 1068 — Vila Mariana, São Paulo - SP</span></li>
-              <li><strong>📞 Reservas:</strong> <a id="u-phone" href="tel:+551145638999">(11) 4563-8999</a></li>
-              <li><strong>🕒 Horários:</strong> Ter a Sex: 12h–15h e 18h30–22h · Sáb: 12h–22h · Dom: 12h–16h</li>
+              <li><strong>📞 Telefone:</strong> <a id="u-phone" href="tel:+551145638999">(11) 4563-8999</a></li>
+              <li><strong>🕒 Horários:</strong> Ter a Sex: 12h–15h e 18h30–22h · Sáb: 12h–22h · Dom: 12h–16h · Seg: Fechado</li>
               <li><strong>📸 Redes:</strong> <a href="https://www.instagram.com/FuegoCelesteOficial" target="_blank" rel="noopener noreferrer">@FuegoCelesteOficial</a></li>
             </ul>
             <div class="unit-actions">
@@ -315,6 +452,7 @@
     <div class="container footer-inner">
       <p>© <span id="ano"></span> <strong>Parrillada Fuego Celeste</strong> · Vila Mariana · Moema · Pinheiros</p>
       <div class="socials">
+        <a href="cardapio.html">Cardápio Digital</a>
         <a href="https://www.instagram.com/FuegoCelesteOficial" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://www.facebook.com/FuegoCelesteOficial/" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="#" class="js-wa" data-wa-msg="Olá! Vim pelo site da Parrillada Fuego Celeste.">WhatsApp</a>
@@ -322,7 +460,7 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX PARA CARDÁPIO / VINHOS EM ALTA RESOLUÇÃO -->
+  <!-- LIGHTBOX PARA CARTA DE VINHOS -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
     <button class="lb-close" id="lb-close" aria-label="Fechar imagem">×</button>
     <figure class="lb-figure">
@@ -336,6 +474,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
   </a>
 
+  <script src="menu-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

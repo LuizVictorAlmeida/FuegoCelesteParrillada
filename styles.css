@@ -310,3 +310,155 @@ em { font-style: italic; color: var(--gold); }
   .ponto-box { padding: 24px 18px; }
   .footer { padding-bottom: 88px; }
 }
+
+/* ==========================================================================
+   UPGRADES FUEGO CELESTE: LIVE STATUS, ADEGA, EVENTOS, REVIEWS, RESERVA & QR CARDÁPIO
+   ========================================================================== */
+.hero-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+.hero-top-row .kicker { margin-bottom: 0; }
+.live-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(20, 17, 15, 0.78); border: 1px solid rgba(255,255,255,0.18);
+  padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: #f6f2ec;
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
+.live-dot.open { background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25); }
+.live-dot.soon { background: var(--gold); }
+
+.inline-menu-link { color: var(--celeste); font-weight: 700; text-decoration: underline; }
+.menu-bottom-cta { text-align: center; margin-top: 30px; }
+
+/* Adega & Carta de Vinhos */
+.section-cellar {
+  background: radial-gradient(circle at 15% 20%, rgba(127, 29, 29, 0.22), transparent 55%), #161110;
+  border-top: 1px solid var(--line-dark);
+}
+.cellar-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: center; }
+.cellar-copy h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 14px; }
+.cellar-copy p { color: var(--muted-light); margin-bottom: 20px; font-size: 0.98rem; }
+.cellar-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.cellar-highlights div { background: rgba(255,255,255,0.04); border: 1px solid var(--line-dark); border-radius: 12px; padding: 14px; }
+.cellar-highlights strong { display: block; color: var(--gold); font-size: 0.94rem; margin-bottom: 3px; }
+.cellar-highlights span { font-size: 0.82rem; color: var(--muted-light); }
+.cellar-hint { font-size: 0.84rem !important; color: var(--gold) !important; margin-bottom: 0 !important; font-weight: 600; }
+
+.cellar-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.wine-card {
+  background: #231c19; border: 1px solid rgba(245,197,24,0.25); border-radius: 14px;
+  padding: 8px; cursor: pointer; text-align: center; transition: 0.25s;
+}
+.wine-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 14px 28px rgba(0,0,0,0.45); }
+.wine-card img { width: 100%; aspect-ratio: 3/4.1; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+.wine-card span { font-size: 0.8rem; font-weight: 700; color: var(--gold); }
+
+/* Eventos & Grupos */
+.events-banner {
+  background: linear-gradient(135deg, #27201b, #1a1512);
+  border: 1px solid rgba(245,197,24,0.3); border-radius: 22px;
+  padding: 40px 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 32px; align-items: center;
+}
+.events-copy h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-bottom: 10px; }
+.events-copy p { color: var(--muted-light); font-size: 0.96rem; }
+.events-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.events-cta span { font-size: 0.8rem; color: var(--muted-light); }
+
+/* Avaliações */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.review-card {
+  background: var(--surface-dark); border: 1px solid var(--line-dark); border-radius: 16px;
+  padding: 26px; display: flex; flex-direction: column; gap: 14px;
+}
+.stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+.review-card p { font-size: 0.94rem; color: var(--text-light); flex: 1; }
+.review-card strong { font-size: 0.84rem; color: var(--gold); }
+
+/* Reserva Inteligente */
+.reserve-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: start; }
+.reserve-copy h2 { font-size: clamp(2rem, 3.8vw, 2.8rem); margin-bottom: 12px; }
+.reserve-copy > p { color: var(--muted-light); margin-bottom: 24px; }
+.house-rules {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--line-dark);
+  border-left: 4px solid var(--celeste); border-radius: 14px; padding: 20px;
+}
+.house-rules h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+.house-rules ul { list-style: none; display: grid; gap: 8px; font-size: 0.88rem; color: var(--muted-light); }
+.house-rules strong { color: #fff; }
+
+.reserve-form {
+  background: var(--surface-dark); border: 1px solid rgba(245,197,24,0.25);
+  border-radius: 20px; padding: 30px; display: grid; gap: 16px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 0.82rem; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
+.field input, .field select {
+  width: 100%; font-family: inherit; font-size: 0.94rem;
+  padding: 12px 14px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.16); background: #14110f; color: #fff; outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--gold); }
+
+/* ==========================================================================
+   PÁGINA DEDICADA cardapio.html (MODO QR CODE DE MESA)
+   ========================================================================== */
+body.menu-page { background: var(--paper); color: var(--text-dark); }
+.qr-header { background: var(--ember-bg); color: #fff; border-bottom: 1px solid var(--line-dark); }
+.qr-header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+.back-link { font-size: 0.86rem; font-weight: 600; color: var(--muted-light); }
+.back-link:hover { color: var(--gold); }
+.qr-logo { height: 40px; }
+
+.qr-sticky-bar {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(247, 243, 235, 0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-light); padding: 12px 0;
+}
+.qr-top-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.qr-unit-pills { display: inline-flex; background: #e8e1d5; padding: 3px; border-radius: 999px; }
+.qr-unit {
+  font-family: inherit; font-size: 0.78rem; font-weight: 700; border: none; background: transparent;
+  color: var(--muted-dark); padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: 0.2s;
+}
+.qr-unit.active { background: var(--ember-bg); color: var(--gold); }
+.qr-search input {
+  font-family: inherit; font-size: 0.88rem; padding: 8px 14px; border-radius: 999px;
+  border: 1.5px solid var(--line-light); background: #fff; width: 260px; max-width: 100%; outline: none;
+}
+.qr-search input:focus { border-color: var(--celeste); }
+
+.qr-cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.qr-cats::-webkit-scrollbar { display: none; }
+.qr-cats .m-tab { white-space: nowrap; flex-shrink: 0; padding: 8px 15px; font-size: 0.83rem; }
+
+.qr-main { padding: 32px 0 64px; }
+.qr-banner { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.qr-banner h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--text-dark); }
+.qr-legend { font-size: 0.82rem; font-weight: 700; color: #8a6400; background: #fff3c4; padding: 5px 12px; border-radius: 999px; }
+
+.qr-doneness { background: #fff; border: 1px solid var(--line-light); border-radius: 16px; padding: 18px; margin-bottom: 22px; }
+.qr-doneness.hidden { display: none; }
+.qr-doneness-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--celeste); margin-bottom: 12px; }
+.qr-doneness-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.qr-doneness-grid figure { text-align: center; border: 1.5px solid var(--line-light); border-radius: 10px; padding: 6px; }
+.qr-doneness-grid figure.rec { border-color: var(--gold); background: #fffdf5; }
+.qr-doneness-grid img { width: 100%; height: 60px; object-fit: contain; margin-bottom: 4px; }
+.qr-doneness-grid figcaption { font-size: 0.76rem; font-weight: 700; color: var(--text-dark); }
+
+.payment-notice {
+  margin-top: 32px; background: #fff; border: 1px solid var(--line-light);
+  border-left: 4px solid var(--celeste); border-radius: 12px; padding: 16px 20px;
+  font-size: 0.88rem; color: var(--muted-dark); display: flex; flex-wrap: wrap; gap: 6px;
+}
+.payment-notice strong { color: var(--text-dark); }
+
+@media (max-width: 960px) {
+  .cellar-grid, .events-banner, .reviews-grid, .reserve-grid { grid-template-columns: 1fr; }
+  .cellar-highlights { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .form-row { grid-template-columns: 1fr; }
+  .events-banner, .reserve-form { padding: 24px 18px; }
+  .events-cta .btn { width: 100%; }
+  .qr-doneness-grid { grid-template-columns: repeat(2, 1fr); }
+  .qr-search, .qr-search input { width: 100%; }
+}
